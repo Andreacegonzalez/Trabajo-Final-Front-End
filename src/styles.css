@@ -1,0 +1,414 @@
+/* -------------------- IMPORTS -------------------- */
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css');
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+/* -------------------- ROOT -------------------- */
+:root{
+	--verde-wsp:#25d366;
+	--gris-claro:#ccc;
+	--gris-oscuro:#2a2a2a;
+	--fondo-general:#1e1e1e;
+	--blanco:#ffffff;
+	--gris-borde:#333;
+	--gris-texto:#888;
+	--texto-vacio:#bbb;
+	--activo:#ffffff;
+}
+
+/* -------------------- GENERAL -------------------- */
+*{
+	margin:0;
+	padding:0;
+	box-sizing:border-box;
+	font-family:'Roboto',sans-serif;
+}
+
+body{
+	background-color:var(--fondo-general);
+	color:var(--blanco);
+	min-height:100vh;
+	display:flex;
+	flex-direction:column;
+	overflow-x:hidden;
+}
+
+/* -------------------- HEADER -------------------- */
+header{
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	padding:0.8rem 1rem;
+	background-color:var(--fondo-general);
+	color:var(--blanco);
+	border-bottom:1px solid var(--gris-borde);
+	position:sticky;
+	top:0;
+	z-index:10;
+}
+
+.header-left i,
+.header-icons i{
+	font-size:1.5rem;
+	cursor:pointer;
+}
+
+.header-icons{
+	display:flex;
+	align-items:center;
+	gap:1.2rem;
+}
+
+/* -------------------- CHAT HEADER -------------------- */
+.chat-header{
+	margin-top:15px;
+}
+
+.chat-header h1{
+	font-size:28px;
+	margin:10px 15px;
+}
+
+.search-bar{
+	display:flex;
+	align-items:center;
+	background-color:var(--gris-oscuro);
+	padding:10px 14px;
+	border-radius:8px;
+	margin:0 10px 15px 10px;
+}
+
+.search-bar i{
+	margin-right:10px;
+	color:var(--gris-claro);
+	font-size:1rem;
+}
+
+.search-bar input{
+	border:none;
+	outline:none;
+	background:transparent;
+	color:var(--gris-claro);
+	width:100%;
+	font-size:14px;
+}
+
+/* -------------------- ARCHIVADOS -------------------- */
+.archivados{
+	display:flex;
+	align-items:center;
+	padding:10px 15px;
+	font-weight:bold;
+	cursor:pointer;
+}
+
+.archivados i{
+	margin-right:8px;
+}
+
+/* -------------------- LISTA DE CHATS -------------------- */
+.chat-list{
+	display:flex;
+	flex-direction:column;
+	gap:10px;
+	padding:0 15px;
+	padding-bottom:80px;
+}
+
+.chat-item{
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	background-color:var(--fondo-general);
+	padding:10px;
+	border-radius:8px;
+	border-bottom:1px solid var(--gris-borde);
+	cursor:pointer;
+	transition:background 0.2s;
+}
+
+.chat-item:hover{
+	background-color:#2e2e2e;
+}
+
+.chat-info{
+	display:flex;
+	align-items:center;
+}
+
+.chat-info img{
+	width:50px;
+	height:50px;
+	border-radius:50%;
+	object-fit:cover;
+	margin-right:12px;
+}
+
+.chat-text{
+	display:flex;
+	flex-direction:column;
+}
+
+.chat-text strong{
+	font-size:14px;
+	font-weight:500; 
+	color:var(--blanco);
+	opacity:0.85;
+}
+
+.chat-text span{
+	font-size:13px;
+	color:var(--gris-claro);
+}
+
+.chat-time{
+	font-size:11px;
+	color:var(--gris-texto);
+	opacity:0.7;
+}
+
+/* -------------------- PANTALLAS Y MENSAJES -------------------- */
+.pantalla{
+	display:none;
+}
+
+.pantalla.visible{
+	display:flex;
+	flex-direction:column;
+	min-height:100vh;
+	justify-content:flex-start;
+	align-items:stretch;
+	background-color:var(--fondo-general);
+}
+
+.pantalla.visible > h2,
+.pantalla.visible > p{
+	text-align:center;
+	color:var(--texto-vacio);
+	margin-top:70px;
+	width:100%;
+}
+
+.pantalla-chat{
+	display:flex;
+	flex-direction:column;
+	height:100vh;
+	background-image:url('/imagenes/fondo.jpg');
+	background-size:cover;
+	background-position:center;
+	background-repeat:no-repeat;
+}
+
+/* -------------------- HEADER CHAT ABIERTO -------------------- */
+.chat-open-header{
+	display:flex;
+	align-items:center;
+	padding:10px 15px;
+	background-color:var(--fondo-general);
+	border-bottom:1px solid var(--gris-borde);
+	position:sticky;
+	top:0;
+	z-index:100;
+}
+
+.chat-open-header i{
+	font-size:1.5rem;
+	cursor:pointer;
+	margin-right:10px;
+}
+
+.chat-open-title{
+	display:flex;
+	align-items:center;
+}
+
+.chat-open-title img{
+	width:40px;
+	height:40px;
+	border-radius:50%;
+	object-fit:cover;
+	margin-right:10px;
+}
+
+.chat-open-title strong{
+	font-size:16px;
+	color:var(--blanco);
+}
+
+.chat-open-title .linea{
+	font-size:12px;
+	color: var(--gris-claro);
+	margin-top: 4px; 
+	padding-left: 10px;
+}
+
+.chat-open-actions{
+	margin-left:auto;
+	display:flex;
+	gap:1rem;
+}
+
+.chat-open-actions i{
+	font-size:1.4rem;
+	cursor:pointer;
+}
+
+.mensajes{
+	flex:1;
+	overflow-y:auto;
+	display:flex;
+	flex-direction:column;
+	gap:8px;
+	padding:0 15px 120px;
+}
+
+.mensaje{
+	max-width:70%;
+	padding:8px 12px;
+	border-radius:12px;
+	font-size:14px;
+	line-height:1.4;
+	word-wrap:break-word;
+	margin:4px 0;
+}
+
+.mensaje-ajeno{
+	align-self:flex-start;
+	background-color:#333;
+	color:var(--blanco);
+	border-radius:12px 12px 12px 0;
+}
+
+.mensaje-propio{
+	align-self:flex-end;
+	background-color:var(--verde-wsp);
+	color:var(--blanco);
+	border-radius:12px 12px 0 12px;
+}
+
+/* -------------------- INPUT-CHAT FIJO -------------------- */
+.input-chat{
+	position:fixed;
+	bottom:56px;
+	left:0;
+	width:100%;
+	display:flex;
+	align-items:center;
+	padding:10px 15px;
+	background:var(--fondo-general);
+	box-sizing:border-box;
+	border-top:1px solid var(--gris-borde);
+}
+
+.input-chat i,
+.input-chat button{
+	font-size:20px;
+	margin:0 8px;
+	cursor:pointer;
+}
+
+.input-chat input{
+	flex:1;
+	border:none;
+	outline:none;
+	background:transparent;
+	color:var(--blanco);
+	font-size:14px;
+}
+
+/* -------------------- FOOTER -------------------- */
+footer{
+	display:flex;
+	justify-content:space-around;
+	align-items:center;
+	background-color:var(--fondo-general);
+	border-top:1px solid var(--gris-borde);
+	padding:8px 0;
+	position:fixed;
+	bottom:0;
+	width:100%;
+	z-index:1001;
+}
+
+footer a{
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	text-decoration:none;
+	color:var(--gris-claro);
+	font-size:11px;
+	cursor:pointer;
+}
+
+footer a i{
+	font-size:20px;
+	margin-bottom:2px;
+}
+
+footer a.activo{
+	color:var(--blanco);
+}
+
+/* -------------------- MEDIA QUERIES -------------------- */
+
+@media (min-width: 1601px) and (max-width: 2000px) {
+	.App {
+		max-width: 1700px;
+		margin: 0 auto;
+		font-size: 20px;
+		padding: 0 100px;
+	}
+	.chat-list {
+		gap: 18px;
+	}
+ /* aumenté el tamaño de las imagenes y de los iconos */
+	.chat-item img {
+		width: 70px;
+		height: 70px;
+	}
+}
+
+@media screen and (max-width:1270px){
+	.chat-header h1{
+		font-size:26px;
+	}
+	.chat-info img{
+		width:44px;
+		height:44px;
+	}
+	.chat-time{
+		font-size:10px;
+	}
+}
+
+@media screen and (max-width:900px){
+	.header-left i,
+	.header-icons{
+		display:none;
+	}
+	.chat-header h1{
+		font-size:24px;
+	}
+	.chat-info img{
+		width:40px;
+		height:40px;
+	}
+	footer a{
+		font-size:10px;
+	}
+}
+
+@media screen and (max-width:320px){
+	header{
+		padding:0.6rem 0.8rem;
+	}
+	.chat-header h1{
+		font-size:18px;
+	}
+	.chat-info img{
+		width:32px;
+		height:32px;
+	}
+	.chat-time{
+		font-size:9px;
+	}
+}
